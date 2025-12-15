@@ -1,11 +1,60 @@
-venue_name,city,capacity,pitch_type,average_first_innings,average_second_innings,matches_played,team1_wins,team2_wins
-Chepauk,Chennai,50000,Spin-friendly,165,158,8,5,3
-Wankhede Stadium,Mumbai,33108,Batting-friendly,185,178,7,4,3
-Eden Gardens,Kolkata,66000,Balanced,172,165,6,3,3
-M. Chinnaswamy Stadium,Bangalore,40000,Batting-friendly,190,182,8,5,3
-Arun Jaitley Stadium,Delhi,41820,Balanced,168,161,6,2,4
-Sawai Mansingh Stadium,Jaipur,30000,Batting-friendly,180,173,7,4,3
-PCA Stadium,Mohali,26950,Pace-friendly,175,168,6,3,3
-Rajiv Gandhi Stadium,Hyderabad,55000,Batting-friendly,188,181,7,3,4
-Ekana Stadium,Lucknow,50000,Balanced,170,163,6,4,2
-Narendra Modi Stadium,Ahmedabad,132000,Batting-friendly,195,188,9,6,3
+venue
+"Rajiv Gandhi International Stadium, Uppal"
+Maharashtra Cricket Association Stadium
+Saurashtra Cricket Association Stadium
+Holkar Cricket Stadium
+M.Chinnaswamy Stadium
+Wankhede Stadium
+Eden Gardens
+M Chinnaswamy Stadium
+Feroz Shah Kotla
+"Punjab Cricket Association IS Bindra Stadium, Mohali"
+Green Park
+Punjab Cricket Association IS Bindra Stadium
+Rajiv Gandhi International Stadium
+MA Chidambaram Stadium
+Sawai Mansingh Stadium
+Arun Jaitley Stadium
+Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium
+Sheikh Zayed Stadium
+Dubai International Cricket Stadium
+Sharjah Cricket Stadium
+"MA Chidambaram Stadium, Chepauk, Chennai"
+"Wankhede Stadium, Mumbai"
+"Narendra Modi Stadium, Ahmedabad"
+"Arun Jaitley Stadium, Delhi"
+"Zayed Cricket Stadium, Abu Dhabi"
+"Brabourne Stadium, Mumbai"
+"Dr DY Patil Sports Academy, Mumbai"
+"Maharashtra Cricket Association Stadium, Pune"
+"Eden Gardens, Kolkata"
+"Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh"
+"Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow"
+"Rajiv Gandhi International Stadium, Uppal, Hyderabad"
+"M Chinnaswamy Stadium, Bengaluru"
+"Barsapara Cricket Stadium, Guwahati"
+"Sawai Mansingh Stadium, Jaipur"
+"Himachal Pradesh Cricket Association Stadium, Dharamsala"
+"Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur"
+"Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium, Visakhapatnam"
+"Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh"
+"Punjab Cricket Association Stadium, Mohali"
+"MA Chidambaram Stadium, Chepauk"
+Dr DY Patil Sports Academy
+Newlands
+St George's Park
+Kingsmead
+SuperSport Park
+Buffalo Park
+New Wanderers Stadium
+De Beers Diamond Oval
+OUTsurance Oval
+Brabourne Stadium
+"Sardar Patel Stadium, Motera"
+Barabati Stadium
+"Vidarbha Cricket Association Stadium, Jamtha"
+Himachal Pradesh Cricket Association Stadium
+Nehru Stadium
+Subrata Roy Sahara Stadium
+Shaheed Veer Narayan Singh International Stadium
+JSCA International Stadium Complex

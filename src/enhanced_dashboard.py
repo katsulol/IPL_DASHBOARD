@@ -1,8 +1,3 @@
-"""
-Enhanced Cricket IPL Dashboard
-With advanced features: Search, Filters, Downloads, Analytics, Predictions
-"""
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -15,6 +10,7 @@ from io import BytesIO
 
 # Import custom modules
 from analytics import CricketAnalytics
+from ml_model import IPLPredictor
 
 # Page configuration
 st.set_page_config(
@@ -79,6 +75,7 @@ st.markdown("""
         text-align: center;
         margin: 1rem 0;
         color: #ffffff;
+        border: 1px solid #a29bfe;
     }
     
     /* Make all text more visible */
@@ -105,10 +102,16 @@ def load_enhanced_data():
         matches_df = pd.read_csv('data/matches_data.csv')
         teams_df = pd.read_csv('data/teams_info.csv')
         venues_df = pd.read_csv('data/venues_data.csv')
-        return players_df, matches_df, teams_df, venues_df
+        try:
+            detailed_match_df = pd.read_csv('data/player_match_details.csv')
+            detailed_match_df['date'] = pd.to_datetime(detailed_match_df['date'])
+        except FileNotFoundError:
+            detailed_match_df = None
+            
+        return players_df, matches_df, teams_df, venues_df, detailed_match_df
     except FileNotFoundError as e:
         st.error(f"Data file not found: {e}")
-        return None, None, None, None
+        return None, None, None, None, None
 
 def create_download_button_for_chart(fig, filename):
     """Create download button for charts"""
@@ -153,6 +156,9 @@ def create_performance_heatmap(players_df):
     """Create performance heatmap by venue"""
     top_players = players_df.nlargest(15, 'runs_scored')
     venues = ['Wankhede', 'Eden Gardens', 'Chepauk', 'Chinnaswamy', 'Kotla']
+    # If we have real venue data in players_df we should use it.
+    # Currently players_df is aggregated by season. 
+    # For demo we stick to synthetic distribution if detailed not available in this view.
     
     # Generate sample performance data
     heatmap_data = []
@@ -249,7 +255,107 @@ def predict_win_probability(team1_stats, team2_stats):
     
     return team1_prob, 100 - team1_prob
 
+def show_ml_predictions_section(players_df, venues_df, detailed_match_df):
+    """Real ML Prediction Section with V3 Research-Grade Output"""
+    st.markdown("### 🤖 Next-Gen Performance Predictor (V3 Analysis)")
+    st.markdown("""
+    This research-grade model splits batting into **Survival** (Time at crease) and **Scoring** (Strike Rate).
+    It uses **Multi-Threshold Impact Curves** to quantify the probability of playing a defining innings.
+    """)
+    
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        player_name = st.selectbox("Select Player", sorted(players_df['player_name'].unique()))
+    
+    with col2:
+        teams = sorted(players_df['team'].unique())
+        try:
+            default_team = players_df[players_df['player_name'] == player_name].iloc[0]['team']
+            idx = teams.index(default_team) if default_team in teams else 0
+        except:
+            idx = 0
+        team = st.selectbox("Player Team", teams, index=idx)
+        
+    with col3:
+        opponent = st.selectbox("Opponent Team", sorted(players_df['team'].unique()))
 
+    with col4:
+        venue = st.selectbox("Venue", sorted(venues_df['venue'].unique()))
+        
+    if st.button("🔮 Predict Performance"):
+        predictor = IPLPredictor()
+        
+        # Get recent stats
+        if detailed_match_df is not None:
+            recent_stats = predictor.get_player_recent_stats(player_name, detailed_match_df, venue, opponent)
+            
+            if not recent_stats:
+                 st.warning("Not enough historical data for this player to make a confident prediction.")
+            else:
+                preds = predictor.predict(recent_stats)
+                
+                if preds is not None:
+                    runs_low = preds['runs_low']
+                    runs_med = preds['runs_median']
+                    runs_high = preds['runs_high']
+                    
+                    forecast_balls = preds['forecast_balls']
+                    forecast_sr = preds['forecast_sr']
+                    
+                    impact_probs = preds['impact_probs'] # dict 15,30,50
+                    
+                    st.subheader(f"📊 V3 Forecast: {player_name}")
+                    
+                    # Row 1: Core Forecast components
+                    c1, c2, c3 = st.columns(3)
+                    with c1:
+                        st.metric("Projected Survival", f"{forecast_balls:.0f} balls", help="Stage 1 Model Prediction")
+                    with c2:
+                        st.metric("Projected Strike Rate", f"{forecast_sr:.1f}", help="Stage 2 Conditional Scoring")
+                    with c3:
+                        st.metric("Expected Score", f"{runs_med:.0f} runs", f"Range: {runs_low:.0f}-{runs_high:.0f}")
+                        
+                    st.divider()
+                    
+                    # Row 2: Impact Curve
+                    st.markdown("**🎯 Impact Curve (Probability of reaching score):**")
+                    ic1, ic2, ic3 = st.columns(3)
+                    with ic1:
+                        p15 = impact_probs['prob_15'] * 100
+                        st.metric("Prob(15+ Runs)", f"{p15:.1f}%", help="Steady Start")
+                        st.progress(float(p15/100))
+                    with ic2:
+                        p30 = impact_probs['prob_30'] * 100
+                        st.metric("Prob(30+ Runs)", f"{p30:.1f}%", help="Impact Innings")
+                        st.progress(float(p30/100))
+                    with ic3:
+                        p50 = impact_probs['prob_50'] * 100
+                        st.metric("Prob(50+ Runs)", f"{p50:.1f}%", help="Match Winning")
+                        st.progress(float(p50/100))
+                        
+                    st.divider()
+
+                    # Row 3: Key Signals (V3 Features)
+                    st.markdown("**🧠 V3 Key Signals:**")
+                    sig1, sig2, sig3, sig4 = st.columns(4)
+                    
+                    with sig1:
+                        pd_pct = recent_stats.get('pressure_dot_pct', 0)
+                        st.metric("Pressure Score", f"{(1-pd_pct)*100:.1f}", help="Inverse of Pressure-Weighted Dot%")
+                    with sig2:
+                        vol = recent_stats.get('pos_std_10', 0)
+                        st.metric("Role Volatility", f"{vol:.2f}", help="Std Dev of Batting Position (Lower is better)")
+                    with sig3:
+                        opp_q = recent_stats.get('opp_bowling_quality', 8.5)
+                        st.metric("Opponent Strength", f"{opp_q:.2f} Econ", delta_color="inverse", help="Recent Economy of Opponent Bowlers")
+                    with sig4:
+                        st.metric("Form (CV)", f"{recent_stats.get('cv_runs', 0):.2f}", help="Consistency of recent scores")
+
+                else:
+                    st.error("Model files not found. Please wait for training to complete.")
+        else:
+            st.warning("Detailed match data not available for feature calculation.")
 
 def main():
     """Main enhanced dashboard application"""
@@ -257,10 +363,28 @@ def main():
     st.title("🏏 Enhanced Cricket IPL Analytics")
     
     with st.spinner('🔄 Loading enhanced cricket data...'):
-        players_df, matches_df, teams_df, venues_df = load_enhanced_data()
+        players_df, matches_df, teams_df, venues_df, detailed_match_df = load_enhanced_data()
+        
+        # --- FILTER FOR 2024 & 2025 ONLY (Per User Request) ---
+        target_seasons = ['2024', '2025', 2024, 2025]
+        
+        if players_df is not None:
+            st.toast("⚠️ Dashboard filtered to 2024-2025 Seasons Only", icon="📅")
+            if 'season' in players_df.columns:
+                players_df = players_df[players_df['season'].isin(target_seasons)]
+            
+            if matches_df is not None and 'season' in matches_df.columns:
+                matches_df = matches_df[matches_df['season'].isin(target_seasons)]
+                
+            if detailed_match_df is not None and 'season' in detailed_match_df.columns:
+                detailed_match_df = detailed_match_df[detailed_match_df['season'].isin(target_seasons)]
+                # Update venues based on filtered data
+                if not detailed_match_df.empty:
+                    venues_df = pd.DataFrame(detailed_match_df['venue'].unique(), columns=['venue'])
+        # ------------------------------------------------------
     
     if players_df is None:
-        st.error("Failed to load cricket data.")
+        st.error("Failed to load cricket data. Please runs src/data_processor.py first.")
         return
     
     analytics = CricketAnalytics(players_df, matches_df, teams_df)
@@ -331,11 +455,12 @@ def main():
     with col5:
         st.metric("⚡ Avg SR", f"{season_players['strike_rate'].mean():.1f}")
     
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "📊 Enhanced Overview", 
         "👤 Player Deep Dive", 
         "🏏 Team Analytics", 
         "📈 Advanced Charts",
+        "🤖 AI Predictions",
         "📥 Downloads"
     ])
     
@@ -350,8 +475,11 @@ def main():
     
     with tab4:
         show_advanced_charts(season_players)
-    
+        
     with tab5:
+        show_ml_predictions_section(players_df, venues_df, detailed_match_df)
+    
+    with tab6:
         show_downloads_section(season_players, matches_df, teams_df)
 
 def show_enhanced_overview(players_df, analytics):

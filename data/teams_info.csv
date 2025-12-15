@@ -1,11 +1,20 @@
-team_code,team_name,captain,coach,home_venue,matches_played,wins,losses,points,net_run_rate,position
-CSK,Chennai Super Kings,MS Dhoni,Stephen Fleming,Chepauk,14,10,4,20,0.652,1
-GT,Gujarat Titans,Hardik Pandya,Ashish Nehra,Narendra Modi Stadium,14,10,4,20,0.809,2
-MI,Mumbai Indians,Rohit Sharma,Mark Boucher,Wankhede Stadium,14,8,6,16,0.044,3
-LSG,Lucknow Super Giants,KL Rahul,Andy Flower,Ekana Stadium,14,7,7,14,-0.262,4
-RR,Rajasthan Royals,Sanju Samson,Kumar Sangakkara,Sawai Mansingh Stadium,14,7,7,14,-0.633,5
-RCB,Royal Challengers Bangalore,Faf du Plessis,Mike Hesson,M. Chinnaswamy Stadium,14,7,7,14,0.135,6
-KKR,Kolkata Knight Riders,Nitish Rana,Brendon McCullum,Eden Gardens,14,6,8,12,-0.256,7
-PBKS,Punjab Kings,Shikhar Dhawan,Trevor Bayliss,PCA Stadium,14,6,8,12,-0.304,8
-DC,Delhi Capitals,David Warner,Ricky Ponting,Arun Jaitley Stadium,14,5,9,10,-0.808,9
-SRH,Sunrisers Hyderabad,Aiden Markram,Brian Lara,Rajiv Gandhi Stadium,14,4,10,8,-0.472,10
+team_code,team_name,matches_played,wins,losses
+Chennai Super Kings,Chennai Super Kings,252,142,110
+Deccan Chargers,Deccan Chargers,75,29,46
+Delhi Capitals,Delhi Capitals,106,51,55
+Delhi Daredevils,Delhi Daredevils,161,67,94
+Gujarat Lions,Gujarat Lions,30,13,17
+Gujarat Titans,Gujarat Titans,60,37,23
+Kings XI Punjab,Kings XI Punjab,190,85,105
+Kochi Tuskers Kerala,Kochi Tuskers Kerala,14,6,8
+Kolkata Knight Riders,Kolkata Knight Riders,264,135,129
+Lucknow Super Giants,Lucknow Super Giants,58,30,28
+Mumbai Indians,Mumbai Indians,277,151,126
+Pune Warriors,Pune Warriors,46,12,34
+Punjab Kings,Punjab Kings,74,34,40
+Rajasthan Royals,Rajasthan Royals,235,114,121
+Rising Pune Supergiant,Rising Pune Supergiant,16,10,6
+Rising Pune Supergiants,Rising Pune Supergiants,14,5,9
+Royal Challengers Bangalore,Royal Challengers Bangalore,240,114,126
+Royal Challengers Bengaluru,Royal Challengers Bengaluru,30,18,12
+Sunrisers Hyderabad,Sunrisers Hyderabad,196,93,103
